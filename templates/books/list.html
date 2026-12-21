@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Books - Smart Library{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Catalogue</p>
+    <h1>Books</h1>
+  </div>
+  <a class="button" href="{{ url_for('books.create') }}">Add book</a>
+</section>
+
+<form class="search-form" method="get">
+  <input name="q" value="{{ search }}" placeholder="Search title, author, ISBN, or category">
+  <button type="submit">Search</button>
+</form>
+
+<section class="panel table-wrap">
+  {% if books %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Available</th></tr>
+    </thead>
+    <tbody>
+      {% for book in books %}
+      <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.available_copies }} / {{ book.total_copies }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No books found. Add the first book to the catalogue.</p>
+  {% endif %}
+</section>
+{% endblock %}
