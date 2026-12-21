@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Smart Library{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Library operations</p>
+  <h1>Smart Library Dashboard</h1>
+  <p>Track books, members, active loans, and overdue returns from one place.</p>
+</section>
+
+<section class="stats" aria-label="Library statistics">
+  <article class="stat-card">
+    <span>Total book titles</span>
+    <strong>{{ stats.total_books }}</strong>
+  </article>
+  <article class="stat-card">
+    <span>Available copies</span>
+    <strong>{{ stats.available_books }}</strong>
+  </article>
+  <article class="stat-card">
+    <span>Registered members</span>
+    <strong>{{ stats.total_members }}</strong>
+  </article>
+  <article class="stat-card">
+    <span>Active loans</span>
+    <strong>{{ stats.active_loans }}</strong>
+  </article>
+  <article class="stat-card warning">
+    <span>Overdue loans</span>
+    <strong>{{ stats.overdue_loans }}</strong>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Coming next</h2>
+  <p>The books, members, and loans modules will be added through separate team pull requests.</p>
+</section>
+{% endblock %}
