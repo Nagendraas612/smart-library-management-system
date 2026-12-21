@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+instance
+tests
+Jenkinsfile
+sonar-project.properties
+README.md
+.coverage
+coverage.xml
