@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Loans - Smart Library{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Circulation</p>
+    <h1>Loans</h1>
+  </div>
+  <a class="button" href="{{ url_for('loans.create') }}">Issue book</a>
+</section>
+
+<section class="panel table-wrap">
+  {% if loans %}
+  <table>
+    <thead>
+      <tr>
+        <th>Book</th><th>Member</th><th>Issued</th><th>Due</th>
+        <th>Status</th><th>Fine</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for loan in loans %}
+      <tr>
+        <td>{{ loan.book_title }}</td>
+        <td>{{ loan.member_name }}</td>
+        <td>{{ loan.issue_date }}</td>
+        <td>{{ loan.due_date }}</td>
+        <td>{{ loan.status }}</td>
+        <td>Rs. {{ "%.2f"|format(loan.fine_amount) }}</td>
+        <td>
+          {% if loan.return_date is none %}
+          <form method="post" action="{{ url_for('loans.return_loan', loan_id=loan.id) }}">
+            <button type="submit">Return</button>
+          </form>
+          {% else %}
+          Returned {{ loan.return_date }}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No loans yet. Issue the first book.</p>
+  {% endif %}
+</section>
+{% endblock %}

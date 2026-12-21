@@ -7,6 +7,7 @@ from flask import Flask
 from smart_library.database import close_database, init_database
 from smart_library.routes.books import books_bp
 from smart_library.routes.dashboard import dashboard_bp
+from smart_library.routes.loans import loans_bp
 from smart_library.routes.members import members_bp
 
 
@@ -36,4 +37,5 @@ def create_app(test_config=None):
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(books_bp)
     app.register_blueprint(members_bp)
+    app.register_blueprint(loans_bp)
     return app
