@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Issue Book - Smart Library{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Circulation</p>
+  <h1>Issue book</h1>
+  <p>The due date will be 14 days from today. A member can hold up to 3 active loans.</p>
+  <form method="post">
+    <label>
+      Book
+      <select name="book_id" required>
+        <option value="">Select a book</option>
+        {% for book in books %}
+        <option value="{{ book.id }}">{{ book.title }} ({{ book.available_copies }} available)</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Member
+      <select name="member_id" required>
+        <option value="">Select a member</option>
+        {% for member in members %}
+        <option value="{{ member.id }}">{{ member.name }} - {{ member.email }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="form-actions">
+      <button type="submit">Issue book</button>
+      <a href="{{ url_for('loans.index') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
