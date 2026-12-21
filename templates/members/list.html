@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Members - Smart Library{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Membership</p>
+    <h1>Members</h1>
+  </div>
+  <a class="button" href="{{ url_for('members.create') }}">Register member</a>
+</section>
+
+<form class="search-form" method="get">
+  <input name="q" value="{{ search }}" placeholder="Search name, email, or membership type">
+  <button type="submit">Search</button>
+</form>
+
+<section class="panel table-wrap">
+  {% if members %}
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Type</th></tr>
+    </thead>
+    <tbody>
+      {% for member in members %}
+      <tr>
+        <td>{{ member.name }}</td>
+        <td>{{ member.email }}</td>
+        <td>{{ member.phone or "-" }}</td>
+        <td>{{ member.membership_type }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No members found. Register the first member.</p>
+  {% endif %}
+</section>
+{% endblock %}

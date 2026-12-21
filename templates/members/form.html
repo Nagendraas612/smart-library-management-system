@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register Member - Smart Library{% endblock %}
+
+{% block content %}
+<section class="form-card">
+  <p class="eyebrow">Membership</p>
+  <h1>Register member</h1>
+  <form method="post">
+    <label>Name <input name="name" value="{{ form.get('name', '') }}" required></label>
+    <label>Email <input name="email" type="email" value="{{ form.get('email', '') }}" required></label>
+    <label>Phone <input name="phone" value="{{ form.get('phone', '') }}"></label>
+    <label>
+      Membership type
+      <select name="membership_type">
+        {% for membership_type in membership_types %}
+        <option value="{{ membership_type }}" {% if form.get('membership_type', 'Student') == membership_type %}selected{% endif %}>
+          {{ membership_type }}
+        </option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="form-actions">
+      <button type="submit">Save member</button>
+      <a href="{{ url_for('members.index') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
